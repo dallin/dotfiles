@@ -37,6 +37,10 @@ alias gwip='git add -A && git commit -m "WIP"'
 alias a='php artisan'
 alias mfs='php artisan migrate:fresh --seed'
 
+# Nix setup shortcuts
+alias dots='cd ~/.dotfiles'                                                        # jump to the repo
+alias rebuild='sudo /run/current-system/sw/bin/darwin-rebuild switch --flake ~/.dotfiles'  # apply .nix changes
+
 # --- Keybindings: up/down search history for what's already typed -------------
 bindkey "^[[A" history-beginning-search-backward
 bindkey "^[[B" history-beginning-search-forward
