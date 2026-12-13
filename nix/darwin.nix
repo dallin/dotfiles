@@ -1,5 +1,5 @@
 # System-level config for the Mac (nix-darwin).
-{ self, ... }:
+{ self, lib, ... }:
 {
   # Determinate Nix runs and configures the Nix daemon itself, so nix-darwin must not.
   nix.enable = false;
@@ -37,4 +37,32 @@
       "font-jetbrains-mono" "font-monaspace" "gnucash" "neo4j-desktop"
     ];
   };
+
+  # Time Machine: skip things that are replaceable (rebuilt by this config, re-downloaded,
+  # or already synced to a cloud). Re-applied on every rebuild; adding a path is harmless if
+  # it's already excluded. Removing a line here does NOT un-exclude it: use Time Machine
+  # settings -> Options (or `sudo tmutil removeexclusion -p PATH`) for that.
+  system.activationScripts.postActivation.text = let
+    home = "/Users/dallin";
+    skip = [
+      "/Applications" "/opt/homebrew"                          # reinstalled by Homebrew/App Store
+      "${home}/Library/Caches" "${home}/.cache" "${home}/.npm" # caches
+      "${home}/.composer/vendor" "${home}/.bun/install"
+      "${home}/Library/Developer"                              # Xcode/simulator data
+      "${home}/Library/Application Support/Claude/vm_bundles"
+      "${home}/Library/Application Support/Microsoft Edge"     # browsers sync to their accounts
+      "${home}/Library/Application Support/Dia"
+      "${home}/Library/Application Support/Google/Chrome"
+      "${home}/Library/Containers/com.apple.BKAgentService"    # Apple Books (iCloud)
+      "${home}/Library/Mobile Documents/com~apple~CloudDocs"   # iCloud Drive
+      "${home}/Library/CloudStorage/OneDrive-Personal"
+      "${home}/Downloads"
+      "${home}/Pictures"                                       # Photos library; relies on iCloud Photos
+    ];
+  in ''
+    echo "setting Time Machine exclusions..." >&2
+    for p in ${lib.concatMapStringsSep " " lib.escapeShellArg skip}; do
+      [ -e "$p" ] && /usr/bin/tmutil addexclusion -p "$p" 2>/dev/null || true
+    done
+  '';
 }
