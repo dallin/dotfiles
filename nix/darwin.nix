@@ -32,7 +32,7 @@
       "zsh-autosuggestions" "zsh-syntax-highlighting"
     ];
     casks = [
-      "1password-cli" "appcleaner" "azure-cli" "bruno" "calibre"
+      "1password-cli" "appcleaner" "azure-cli" "bruno"
       "claude-code" "dbngin" "etcher" "font-ioskeley-mono-term-nerd-font"
       "font-jetbrains-mono" "font-monaspace" "gnucash" "neo4j-desktop"
     ];
