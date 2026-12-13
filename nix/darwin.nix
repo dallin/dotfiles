@@ -56,8 +56,6 @@
       "${home}/Library/Containers/com.apple.BKAgentService"    # Apple Books (iCloud)
       "${home}/Library/Mobile Documents/com~apple~CloudDocs"   # iCloud Drive
       "${home}/Library/CloudStorage/OneDrive-Personal"
-      "${home}/Downloads"
-      "${home}/Pictures"                                       # Photos library; relies on iCloud Photos
     ];
   in ''
     echo "setting Time Machine exclusions..." >&2
