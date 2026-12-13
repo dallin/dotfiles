@@ -8,8 +8,8 @@ let
   link = path: config.lib.file.mkOutOfStoreSymlink "${dotfiles}/${path}";
 in
 {
-  home.username = "Dallin";
-  home.homeDirectory = "/Users/Dallin"; # this Mac's folder is spelled /Users/dallin, but macOS ignores case
+  home.username = "dallin";
+  home.homeDirectory = "/Users/dallin";
   home.stateVersion = "25.11"; # set once; don't bump casually
 
   programs.home-manager.enable = true;

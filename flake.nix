@@ -24,7 +24,7 @@
           home-manager.useUserPackages = true;
           # If Home Manager would overwrite an existing file, rename it to *.hm-backup first.
           home-manager.backupFileExtension = "hm-backup";
-          home-manager.users.Dallin = import ./nix/home.nix;
+          home-manager.users.dallin = import ./nix/home.nix;
         }
       ];
     };

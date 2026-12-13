@@ -5,8 +5,8 @@
   nix.enable = false;
 
   nixpkgs.hostPlatform = "aarch64-darwin";
-  system.primaryUser = "Dallin";
-  users.users.Dallin.home = "/Users/Dallin";
+  system.primaryUser = "dallin";
+  users.users.dallin.home = "/Users/dallin";
 
   # Records which git commit of this repo built the current system.
   system.configurationRevision = self.rev or self.dirtyRev or null;
