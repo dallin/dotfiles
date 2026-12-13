@@ -1,5 +1,5 @@
 # Per-user config (Home Manager): dotfiles and user programs.
-{ config, user, home, ... }:
+{ config, ... }:
 let
   # Path to this repo on disk. Used for "out of store" links: the file in ~ points
   # straight at the repo copy, so it stays editable (and tools like Herd that
@@ -8,8 +8,8 @@ let
   link = path: config.lib.file.mkOutOfStoreSymlink "${dotfiles}/${path}";
 in
 {
-  home.username = user; # set per Mac in flake.nix
-  home.homeDirectory = home;
+  home.username = "Dallin";
+  home.homeDirectory = "/Users/Dallin"; # this Mac's folder is spelled /Users/dallin, but macOS ignores case
   home.stateVersion = "25.11"; # set once; don't bump casually
 
   programs.home-manager.enable = true;
