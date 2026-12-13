@@ -16,4 +16,8 @@ in
 
   # Step 1: ~/.zshrc, content unchanged for now.
   home.file.".zshrc".source = link "zsh/zshrc";
+
+  # Step 2: ~/.gitconfig. Editable link, so `git config --global` keeps working
+  # (git follows the link and writes into the repo copy).
+  home.file.".gitconfig".source = link "git/gitconfig";
 }
