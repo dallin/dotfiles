@@ -63,4 +63,12 @@
       [ -e "$p" ] && /usr/bin/tmutil addexclusion -p "$p" 2>/dev/null || true
     done
   '';
+
+  # Rex puts its `rex` CLI on PATH via $REX_BIN_DIR, but nix-darwin resets PATH
+  # at shell start. Put it back in Rex terminals (per Rex docs, automate/cli#nix).
+  environment.interactiveShellInit = ''
+    if [ -n "$REX_BIN_DIR" ]; then
+      export PATH="$REX_BIN_DIR:$PATH"
+    fi
+  '';
 }
