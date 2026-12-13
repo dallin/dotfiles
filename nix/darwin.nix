@@ -1,12 +1,12 @@
 # System-level config for the Mac (nix-darwin).
-{ self, ... }:
+{ self, user, home, ... }:
 {
   # Determinate Nix runs and configures the Nix daemon itself, so nix-darwin must not.
   nix.enable = false;
 
   nixpkgs.hostPlatform = "aarch64-darwin";
-  system.primaryUser = "Dallin";
-  users.users.Dallin.home = "/Users/dallin";
+  system.primaryUser = user;
+  users.users.${user}.home = home;
 
   # Records which git commit of this repo built the current system.
   system.configurationRevision = self.rev or self.dirtyRev or null;
