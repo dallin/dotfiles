@@ -1,40 +1,24 @@
-# Aliases
-alias ll='ls -hAltr'
-alias gcam='git commit -am'
-alias glog='git log --oneline --decorate --color'
-alias gwip='git add -A && git commit -m "WIP"'
-alias a='php artisan'
-alias mfs='php artisan migrate:fresh --seed'
+# Keep PATH and fpath free of duplicates, whatever adds to them later.
+typeset -U path fpath
 
-# Keybindings
-bindkey "^[[A" history-beginning-search-backward
-bindkey "^[[B" history-beginning-search-forward
+# --- PATH -------------------------------------------------------------------
+export PATH="$HOME/.local/bin:$PATH"            # my scripts (db-backup, paperclipai, Hermes)
+export PATH="$HOME/.cargo/bin:$PATH"            # Rust/Cargo
+export PATH="$PATH:$HOME/.composer/vendor/bin"  # Composer global tools
+export PATH="$HOME/.pun/bin:$PATH"              # pun
 
-# Composer global vendor bin
-export PATH="$PATH:$HOME/.composer/vendor/bin"
-
-# Rust/Cargo
-export PATH="$HOME/.cargo/bin:$PATH"
-
-# Load local bin
-export PATH="$HOME/.local/bin:$PATH"
-
-# Other completions
-fpath=($HOME/.local/share/zsh/site-functions $fpath)
-
-# Load completions
-autoload -Uz compinit && compinit
-
-# Prompt
-autoload -U promptinit; promptinit
-prompt pure
-
-source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# --- Herd (PHP + Node). Herd checks for these "Herd injected" lines, so keep them as-is.
+# Herd injected PHP binary.
+export PATH="/Users/dallin/Library/Application Support/Herd/bin/":$PATH
 
 # Herd injected PHP 8.4 configuration.
 export HERD_PHP_84_INI_SCAN_DIR="/Users/dallin/Library/Application Support/Herd/config/php/84/"
 
+# Herd injected PHP 8.5 configuration.
+export HERD_PHP_85_INI_SCAN_DIR="/Users/dallin/Library/Application Support/Herd/config/php/85/"
+
+# Herd injected PHP 8.6 configuration.
+export HERD_PHP_86_INI_SCAN_DIR="/Users/dallin/Library/Application Support/Herd/config/php/86"
 
 # Herd injected NVM configuration
 export NVM_DIR="/Users/dallin/Library/Application Support/Herd/config/nvm"
@@ -42,15 +26,28 @@ export NVM_DIR="/Users/dallin/Library/Application Support/Herd/config/nvm"
 
 [[ -f "/Applications/Herd.app/Contents/Resources/config/shell/zshrc.zsh" ]] && builtin source "/Applications/Herd.app/Contents/Resources/config/shell/zshrc.zsh"
 
-# Herd injected PHP binary.
-export PATH="/Users/dallin/Library/Application Support/Herd/bin/":$PATH
-
-# Herd injected PHP 8.5 configuration.
-export HERD_PHP_85_INI_SCAN_DIR="/Users/dallin/Library/Application Support/Herd/config/php/85/"
-
-# Herd injected PHP 8.6 configuration.
-export HERD_PHP_86_INI_SCAN_DIR="/Users/dallin/Library/Application Support/Herd/config/php/86"
-export PATH="/Users/dallin/.pun/bin:$PATH"
-
-# Laravel CLI
+# Laravel CLI (adds ~/.laravel/bin). After Herd, so this `laravel` wins over Herd's.
 . "$HOME/.config/laravel-cli/env.sh"
+
+# --- Aliases -----------------------------------------------------------------
+alias ll='ls -hAltr'
+alias gcam='git commit -am'
+alias glog='git log --oneline --decorate --color'
+alias gwip='git add -A && git commit -m "WIP"'
+alias a='php artisan'
+alias mfs='php artisan migrate:fresh --seed'
+
+# --- Keybindings: up/down search history for what's already typed -------------
+bindkey "^[[A" history-beginning-search-backward
+bindkey "^[[B" history-beginning-search-forward
+
+# --- Completions and prompt --------------------------------------------------
+fpath=($HOME/.local/share/zsh/site-functions $fpath)
+autoload -Uz compinit && compinit
+
+autoload -U promptinit; promptinit
+prompt pure
+
+# Plugins (syntax highlighting must load last).
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

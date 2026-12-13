@@ -1,0 +1,2 @@
+# Login shells: Homebrew first, so everything below can find brew-installed tools.
+eval "$(/opt/homebrew/bin/brew shellenv)"
