@@ -1,0 +1,56 @@
+# Aliases
+alias ll='ls -hAltr'
+alias gcam='git commit -am'
+alias glog='git log --oneline --decorate --color'
+alias gwip='git add -A && git commit -m "WIP"'
+alias a='php artisan'
+alias mfs='php artisan migrate:fresh --seed'
+
+# Keybindings
+bindkey "^[[A" history-beginning-search-backward
+bindkey "^[[B" history-beginning-search-forward
+
+# Composer global vendor bin
+export PATH="$PATH:$HOME/.composer/vendor/bin"
+
+# Rust/Cargo
+export PATH="$HOME/.cargo/bin:$PATH"
+
+# Load local bin
+export PATH="$HOME/.local/bin:$PATH"
+
+# Other completions
+fpath=($HOME/.local/share/zsh/site-functions $fpath)
+
+# Load completions
+autoload -Uz compinit && compinit
+
+# Prompt
+autoload -U promptinit; promptinit
+prompt pure
+
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# Herd injected PHP 8.4 configuration.
+export HERD_PHP_84_INI_SCAN_DIR="/Users/dallin/Library/Application Support/Herd/config/php/84/"
+
+
+# Herd injected NVM configuration
+export NVM_DIR="/Users/dallin/Library/Application Support/Herd/config/nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+
+[[ -f "/Applications/Herd.app/Contents/Resources/config/shell/zshrc.zsh" ]] && builtin source "/Applications/Herd.app/Contents/Resources/config/shell/zshrc.zsh"
+
+# Herd injected PHP binary.
+export PATH="/Users/dallin/Library/Application Support/Herd/bin/":$PATH
+
+# Herd injected PHP 8.5 configuration.
+export HERD_PHP_85_INI_SCAN_DIR="/Users/dallin/Library/Application Support/Herd/config/php/85/"
+
+# Herd injected PHP 8.6 configuration.
+export HERD_PHP_86_INI_SCAN_DIR="/Users/dallin/Library/Application Support/Herd/config/php/86"
+export PATH="/Users/dallin/.pun/bin:$PATH"
+
+# Laravel CLI
+. "$HOME/.config/laravel-cli/env.sh"
