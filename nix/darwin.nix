@@ -26,10 +26,11 @@
       autoUpdate = false;
       upgrade = false;
     };
+    taps = [ "govijr/tap" ];
     brews = [
       "autoconf" "bun" "exiftool" "ffmpeg" "gh" "go" "hugo" "libtool" "mole"
       "node" "pandoc" "poppler" "powershell" "pure" "rust" "tmux"
-      "zsh-autosuggestions" "zsh-syntax-highlighting"
+      "zsh-autosuggestions" "zsh-syntax-highlighting" "govijr/tap/terminal-activity"
     ];
     casks = [
       "1password-cli" "appcleaner" "azure-cli" "bruno"
