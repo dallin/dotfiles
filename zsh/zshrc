@@ -39,7 +39,7 @@ alias mfs='php artisan migrate:fresh --seed'
 
 # Nix setup shortcuts
 alias dots='cd ~/.dotfiles'                                                        # jump to the repo
-alias rebuild='sudo /run/current-system/sw/bin/darwin-rebuild switch --flake ~/.dotfiles'  # apply .nix changes
+alias rebuild='sudo /run/current-system/sw/bin/darwin-rebuild switch --flake ~/.dotfiles#dmbp'  # apply .nix changes
 
 # --- Keybindings: up/down search history for what's already typed -------------
 bindkey "^[[A" history-beginning-search-backward
@@ -58,3 +58,6 @@ source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # Matter CLI
 export PATH="/Users/dallin/.matter/bin:$PATH"
+
+# Added by the macrod installer
+export PATH="/Users/dallin/.local/bin:$PATH"

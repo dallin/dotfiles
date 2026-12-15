@@ -1,8 +1,8 @@
 # This is Git's per-user configuration file.
 [user]
-# Please adapt and uncomment the following lines:
 	name = Dallin Hitchcock
-	email = dallin@fastmail.com
+	# GitHub's private address: keeps the real email out of this public repo and out of commits.
+	email = 840949+dallin@users.noreply.github.com
 	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHthHqD/p6Y+4Vs7CKDsP2YOlk/EiLl2Ni5MxUlP7cVk
 [gpg]
 	format = ssh

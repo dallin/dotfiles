@@ -29,7 +29,11 @@ Removing an entry never uninstalls anything (`cleanup = "none"`).
 
 ## New Mac
 
-1. Install Determinate Nix: `curl -fsSL https://install.determinate.systems/nix | sh -s -- install`
-2. Install Homebrew, then `git clone git@github.com:dallin/dotfiles.git ~/.dotfiles`
-3. `sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ~/.dotfiles#dmbp`
-   (rename any `/etc` files it complains about to `*.before-nix-darwin`)
+Create the account as `dallin`, open Terminal, and run:
+
+```sh
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/dallin/dotfiles/main/install.sh)"
+```
+
+It installs Homebrew and Nix, downloads this repo to `~/.dotfiles` (no SSH key needed),
+and applies the config. It asks for your password once and can be re-run safely.
